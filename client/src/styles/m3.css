@@ -1,0 +1,399 @@
+/* Material Design 3 token 层与组件模式（light；seed = 示例机构企业红 #c32837）
+   全站视觉唯一来源：颜色只用 --md-* 角色，字号只用 M3 字阶，圆角只用 M3 形状档，
+   层级只用 M3 elevation，动效只用 M3 easing/duration。
+   旧 glass-* 类名保留为结构钩子（历史 markup 大量引用），效果与对应 m3-* 一致；
+   新代码一律用 m3-*。 */
+
+:root {
+  /* ── 色彩角色（primary / secondary / tertiary / error / 自定义 success·warning） ── */
+  --md-primary: #c32837;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdada;
+  --md-on-primary-container: #41000b;
+  --md-primary-fixed-dim: #ffb3b1;
+
+  --md-secondary: #775652;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #ffdbd8;
+  --md-on-secondary-container: #2c1513;
+
+  --md-tertiary: #755b2e;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffdea8;
+  --md-on-tertiary-container: #271900;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-success: #2e6c3f;
+  --md-on-success: #ffffff;
+  --md-success-container: #b4f1bd;
+  --md-on-success-container: #00210a;
+
+  --md-warning: #8a5300;
+  --md-on-warning: #ffffff;
+  --md-warning-container: #ffddb6;
+  --md-on-warning-container: #2c1700;
+
+  /* ── 中性色与表面层级（由 seed 派生的色调表面） ── */
+  --md-surface: #fff8f7;
+  --md-on-surface: #231919;
+  --md-surface-variant: #f2dedd;
+  --md-on-surface-variant: #534343;
+  --md-surface-dim: #e8d6d5;
+  --md-surface-bright: #fff8f7;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #fff2f1;
+  --md-surface-container: #f9eceb;
+  --md-surface-container-high: #f3e6e5;
+  --md-surface-container-highest: #eee0df;
+  --md-outline: #837373;
+  --md-outline-variant: #d9c4c3;
+  --md-inverse-surface: #392e2e;
+  --md-inverse-on-surface: #ffedec;
+  --md-inverse-primary: #ffb3b1;
+  --md-scrim: rgba(0, 0, 0, 0.32);
+
+  /* ── M3 字阶（中文场景 display/headline 提到 500，避免细体发虚） ── */
+  --md-display-large: 57px;
+  --md-display-large-line: 64px;
+  --md-display-medium: 45px;
+  --md-display-medium-line: 52px;
+  --md-display-small: 36px;
+  --md-display-small-line: 44px;
+  --md-headline-large: 32px;
+  --md-headline-large-line: 40px;
+  --md-headline-medium: 28px;
+  --md-headline-medium-line: 36px;
+  --md-headline-small: 24px;
+  --md-headline-small-line: 32px;
+  --md-title-large: 22px;
+  --md-title-large-line: 28px;
+  --md-title-medium: 16px;
+  --md-title-medium-line: 24px;
+  --md-title-small: 14px;
+  --md-title-small-line: 20px;
+  --md-body-large: 16px;
+  --md-body-large-line: 24px;
+  --md-body-medium: 14px;
+  --md-body-medium-line: 20px;
+  --md-body-small: 12px;
+  --md-body-small-line: 16px;
+  --md-label-large: 14px;
+  --md-label-large-line: 20px;
+  --md-label-medium: 12px;
+  --md-label-medium-line: 16px;
+  --md-label-small: 11px;
+  --md-label-small-line: 16px;
+
+  /* ── M3 形状 ── */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  /* ── M3 层级（key light + ambient） ── */
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-elevation-3: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --md-elevation-4: 0 2px 3px rgba(0, 0, 0, 0.3), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --md-elevation-5: 0 4px 4px rgba(0, 0, 0, 0.3), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* ── M3 动效 ── */
+  --md-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-duration-short: 150ms;
+  --md-duration-medium: 300ms;
+  --md-duration-long: 500ms;
+
+  /* ── 状态层不透明度 ── */
+  --md-state-hover: 0.08;
+  --md-state-focus: 0.1;
+  --md-state-pressed: 0.1;
+}
+
+/* ── 字阶工具类 ── */
+.md-display-large {
+  font-size: var(--md-display-large);
+  line-height: var(--md-display-large-line);
+  font-weight: 500;
+  letter-spacing: -0.25px;
+}
+.md-display-medium {
+  font-size: var(--md-display-medium);
+  line-height: var(--md-display-medium-line);
+  font-weight: 500;
+}
+.md-display-small {
+  font-size: var(--md-display-small);
+  line-height: var(--md-display-small-line);
+  font-weight: 500;
+}
+.md-headline-large {
+  font-size: var(--md-headline-large);
+  line-height: var(--md-headline-large-line);
+  font-weight: 500;
+}
+.md-headline-medium {
+  font-size: var(--md-headline-medium);
+  line-height: var(--md-headline-medium-line);
+  font-weight: 500;
+}
+.md-headline-small {
+  font-size: var(--md-headline-small);
+  line-height: var(--md-headline-small-line);
+  font-weight: 500;
+}
+.md-title-large {
+  font-size: var(--md-title-large);
+  line-height: var(--md-title-large-line);
+  font-weight: 500;
+}
+.md-title-medium {
+  font-size: var(--md-title-medium);
+  line-height: var(--md-title-medium-line);
+  font-weight: 500;
+  letter-spacing: 0.15px;
+}
+.md-title-small {
+  font-size: var(--md-title-small);
+  line-height: var(--md-title-small-line);
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+.md-body-large {
+  font-size: var(--md-body-large);
+  line-height: var(--md-body-large-line);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.md-body-medium {
+  font-size: var(--md-body-medium);
+  line-height: var(--md-body-medium-line);
+  font-weight: 400;
+  letter-spacing: 0.25px;
+}
+.md-body-small {
+  font-size: var(--md-body-small);
+  line-height: var(--md-body-small-line);
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+.md-label-large {
+  font-size: var(--md-label-large);
+  line-height: var(--md-label-large-line);
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+.md-label-medium {
+  font-size: var(--md-label-medium);
+  line-height: var(--md-label-medium-line);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.md-label-small {
+  font-size: var(--md-label-small);
+  line-height: var(--md-label-small-line);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ── 页面与容器 ── */
+.m3-page,
+.glass-page {
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+}
+
+/* 卡片：默认 elevated（surface-container-lowest + elevation 1 + 形状 medium） */
+.m3-card,
+.glass-card {
+  background: var(--md-surface-container-lowest);
+  border: none;
+  border-radius: var(--md-shape-md);
+  box-shadow: var(--md-elevation-1);
+  color: var(--md-on-surface);
+}
+
+.m3-card-filled {
+  background: var(--md-surface-container-highest);
+  border: none;
+  border-radius: var(--md-shape-md);
+  box-shadow: none;
+  color: var(--md-on-surface);
+}
+
+.m3-card-outlined {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-md);
+  box-shadow: none;
+  color: var(--md-on-surface);
+}
+
+/* 内层面板：filled 容器 */
+.m3-panel,
+.glass-panel {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-sm);
+  color: var(--md-on-surface);
+}
+
+/* 顶栏：top app bar（surface + 底部分隔线，不用毛玻璃） */
+.m3-bar,
+.glass-bar {
+  background: var(--md-surface);
+  border-bottom: 1px solid var(--md-outline-variant);
+  box-shadow: none;
+}
+
+/* 芯片：assist / filter chip（形状 full，label-large） */
+.m3-chip,
+.glass-chip {
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-full);
+  color: var(--md-on-surface-variant);
+  transition:
+    background-color var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.m3-chip:hover,
+.glass-chip:hover {
+  background: var(--md-surface-container);
+}
+
+.m3-chip[aria-pressed='true'],
+.m3-chip[data-state='on'],
+.m3-chip.is-selected {
+  background: var(--md-secondary-container);
+  border-color: transparent;
+  color: var(--md-on-secondary-container);
+}
+
+/* 文本框：outlined text field（形状 extra-small，focus 2px 主色） */
+.m3-field {
+  background: transparent;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-xs);
+  color: var(--md-on-surface);
+  font-size: var(--md-body-medium);
+  line-height: var(--md-body-medium-line);
+  transition: border-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.m3-field:focus-visible,
+.m3-field:focus {
+  border-color: var(--md-primary);
+  box-shadow: inset 0 0 0 1px var(--md-primary);
+  outline: none;
+}
+
+/* 列表行：list item（hover 状态层） */
+.m3-list-item {
+  border-radius: var(--md-shape-sm);
+  transition: background-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.m3-list-item:hover {
+  background: var(--md-surface-container);
+}
+
+/* ── 旧毛玻璃环境层：M3 不使用环境模糊，保留类名以兼容旧 markup ── */
+.glass-ambient {
+  display: none;
+}
+
+/* ── shadcn 浮层类组件：形状与层级统一（按 data-slot，实例级 utility 仍可覆盖颜色/尺寸） ── */
+[data-slot='select-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='popover-content'],
+[data-slot='command'] {
+  border-radius: var(--md-shape-xs);
+  background: var(--md-surface-container);
+  border-color: transparent;
+  box-shadow: var(--md-elevation-2);
+}
+
+[data-slot='select-item'],
+[data-slot='dropdown-menu-item'],
+[data-slot='dropdown-menu-checkbox-item'],
+[data-slot='dropdown-menu-radio-item'],
+[data-slot='command-item'] {
+  border-radius: var(--md-shape-xs);
+  min-height: 40px;
+  font-size: var(--md-body-medium);
+  line-height: var(--md-body-medium-line);
+}
+
+[data-slot='tooltip-content'] {
+  border-radius: var(--md-shape-xs);
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  font-size: var(--md-body-small);
+  line-height: var(--md-body-small-line);
+  padding: 6px 10px;
+}
+
+[data-slot='alert'] {
+  border-radius: var(--md-shape-md);
+  padding: 16px;
+}
+
+[data-slot='checkbox'] {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border-color: var(--md-outline);
+}
+
+[data-slot='switch'] {
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--md-outline);
+  background: var(--md-surface-container-highest);
+}
+
+[data-slot='switch'][data-state='checked'] {
+  border-color: var(--md-primary);
+  background: var(--md-primary);
+}
+
+[data-slot='switch-thumb'] {
+  width: 16px;
+  height: 16px;
+  background: var(--md-outline);
+}
+
+[data-slot='switch'][data-state='checked'] [data-slot='switch-thumb'] {
+  width: 24px;
+  height: 24px;
+  background: var(--md-on-primary);
+}
+
+[data-slot='skeleton'] {
+  background: var(--md-surface-container-high);
+  border-radius: var(--md-shape-xs);
+}
+
+[data-slot='separator'] {
+  background: var(--md-outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-chip,
+  .glass-chip,
+  .m3-field,
+  .m3-list-item {
+    transition: none;
+  }
+}

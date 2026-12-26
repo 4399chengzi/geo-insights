@@ -1,0 +1,102 @@
+/**
+ * 开发者控制台 Material Design 3 视觉层（/developer 专用）
+ *
+ * 颜色/字号/圆角/阴影全部取自 client/src/styles/m3.css 的 --md-* 角色与 token：
+ * 页面底 .m3-page、卡片 .m3-card、内层面板 .m3-panel、顶栏 .m3-bar、芯片 .m3-chip
+ * 由全局 M3 层提供；这里只补控制台独有的 navigation drawer、选中指示器与列表行。
+ * M3 不使用毛玻璃：本文件不含任何 backdrop-filter / 半透明白色材质（历史 glass 材质已删除）。
+ * 作用域一律以 .dev-console 前缀限定；Portal 到 body 的下拉与对话框直接用全局 shadcn M3 浮层样式。
+ */
+
+.dev-console {
+  color: var(--md-on-surface);
+}
+
+/* 侧栏：M3 navigation drawer（surface-container 底 + 右分隔线） */
+.dev-console .dev-nav-rail {
+  background: var(--md-surface-container);
+  border-right: 1px solid var(--md-outline-variant);
+}
+
+/* 导航项：紧凑列表项（56px 行高），选中态只由指示器着色 */
+.dev-console .dev-nav-item {
+  min-height: 56px;
+  border-radius: var(--md-shape-full);
+  color: var(--md-on-surface);
+  transition:
+    background-color var(--md-duration-short) var(--md-easing-standard),
+    color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.dev-console .dev-nav-item:hover {
+  background: var(--md-surface-container-high);
+}
+
+.dev-console .dev-nav-item[aria-current='page'],
+.dev-console .dev-nav-item[aria-current='page']:hover {
+  background: transparent;
+  color: var(--md-on-secondary-container);
+}
+
+/* 选中指示器：secondary-container 胶囊 */
+.dev-console .dev-nav-indicator {
+  background: var(--md-secondary-container);
+  border-radius: var(--md-shape-full);
+}
+
+/* 小屏分区横滚芯片选中态 */
+.dev-console .dev-chip-active {
+  background: var(--md-secondary-container);
+  border-color: transparent;
+  color: var(--md-on-secondary-container);
+}
+
+/* 面板内列表行：hover 只叠状态层，不加描边 */
+.dev-console .dev-hover-row {
+  transition: background-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.dev-console .dev-hover-row:hover {
+  background: var(--md-surface-container);
+}
+
+/* 等宽代码 / 表名片段 */
+.dev-console code {
+  background: var(--md-surface-container-high);
+  border-radius: var(--md-shape-xs);
+  padding: 2px 6px;
+  font-size: var(--md-body-small);
+  line-height: var(--md-body-small-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-console .dev-nav-item,
+  .dev-console .dev-hover-row {
+    transition: none;
+  }
+}
+
+/* ===== 毛玻璃材质（控制台）：与全站 --glass-* 令牌一致，只改材质不改尺寸 ===== */
+.dev-console .dev-nav-rail {
+  background: rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+
+.dev-console .dev-hover-row:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dev-console code {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .dev-console .dev-nav-rail,
+  .dev-console code {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

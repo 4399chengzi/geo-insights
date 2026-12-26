@@ -1,0 +1,79 @@
+{
+  "id": "geo_product_onboard_recognize_1",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "GEO 导入产品智能识别",
+  "description": "输入源库产品/问题候选清单与用户上传 Excel 提取的产品行、问题文本，由大模型识别主产品、竞品、问题并输出结构化匹配 JSON，用于开发者控制台导入产品的自动填充链路。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "source_product_list": {
+        "type": "string",
+        "description": "源库产品清单（完整产品名列表，用于匹配主产品和竞品）"
+      },
+      "source_question_list": {
+        "type": "string",
+        "description": "源库问题清单（包含问题 id 和问题正文的对应列表，用于问题匹配）"
+      },
+      "user_product_rows": {
+        "type": "string",
+        "description": "用户上传 Excel 中提取的产品行数据（包含产品名称、品牌名、竞品标注等信息）"
+      },
+      "user_question_list": {
+        "type": "string",
+        "description": "用户上传 Excel 中提取的问题文本列表"
+      }
+    },
+    "required": [
+      "source_product_list",
+      "source_question_list",
+      "user_product_rows",
+      "user_question_list"
+    ]
+  },
+  "formValue": {
+    "prompt": "你是一位专业的医药产品数据匹配专家，擅长从用户上传的产品清单和问题清单中，与源库标准数据进行精准的语义匹配和结构化提取。\n\n## 任务说明\n请根据以下四份输入数据，进行智能匹配识别并输出结构化 JSON：\n\n### 输入数据\n1. **源库产品清单**：\n{{input.source_product_list}}\n\n2. **源库问题清单**（包含问题 id 和问题正文）：\n{{input.source_question_list}}\n\n3. **用户上传的产品行数据**（从 Excel 提取，包含产品名称、品牌名、竞品标注等）：\n{{input.user_product_rows}}\n\n4. **用户上传的问题清单**（从 Excel 提取的问题文本列表）：\n{{input.user_question_list}}\n\n## 匹配规则\n\n### 产品匹配规则\n1. **语义匹配**：用户文件中的产品名称、品牌名、别名与源库产品名进行语义匹配，允许写法差异（如简写、顺序不同、剂型差异等）。\n2. **品牌匹配**：允许品牌名匹配到对应产品，例如品牌名「示例组H」能匹配到源库中对应的产品。\n3. **严格取值**：所有输出的产品名必须是「源库产品清单」中出现的完整产品名，不得编造清单外的名称。\n4. **无法确定**：如果无法确定匹配结果，对应字段输出空字符串或空数组。\n\n### 问题匹配规则\n1. **语义一致**：用户问题正文与源库问题文本语义一致才算匹配。\n2. **严格取值**：promptIds 输出的每个元素必须是「源库问题清单」中出现的完整问题 id，不得编造。\n3. **未匹配问题**：questionUnmatched 输出用户问题清单中在源库找不到匹配的问题正文原文。\n\n## 输出要求\n1. 只输出 JSON 对象，不要输出任何其他文字、解释或 markdown 格式。\n2. 严格按照 jsonStructure 定义的字段和类型输出。\n3. 所有匹配到的产品名、问题 id 必须完整且准确地来自源库清单。",
+    "jsonStructure": [
+      {
+        "name": "mainProduct",
+        "paramType": "String",
+        "paramDescription": "识别出的主产品，取值必须是「源库产品清单」中的某个完整产品名，无法确定输出空字符串"
+      },
+      {
+        "name": "mainProductBrand",
+        "paramType": "String",
+        "paramDescription": "主产品对应的品牌名（如 Excel 中的品牌名称列），无法确定输出空字符串"
+      },
+      {
+        "name": "planName",
+        "paramType": "String",
+        "paramDescription": "按主产品名去掉剂型后缀的建议采集计划名（如「注射用示例成分H」→「磷酸左奥硝唑酯」），无法确定输出空字符串"
+      },
+      {
+        "name": "competitors",
+        "paramType": "Array",
+        "paramDescription": "竞品列表，每个元素必须是「源库产品清单」中的某个完整产品名（字符串类型），不得编造清单外名称"
+      },
+      {
+        "name": "competitorUnmatched",
+        "paramType": "Array",
+        "paramDescription": "用户文件中标注为竞品但在源库清单中找不到对应的产品名称（字符串类型），找不到时输出空数组"
+      },
+      {
+        "name": "promptIds",
+        "paramType": "Array",
+        "paramDescription": "用户问题清单匹配到的源库问题 id 列表（字符串类型），每个元素必须是「源库问题清单」中出现的完整问题 id，不得编造"
+      },
+      {
+        "name": "questionUnmatched",
+        "paramType": "Array",
+        "paramDescription": "用户问题清单中在源库问题清单里找不到匹配的问题正文（字符串类型），找不到时输出空数组"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    }
+  }
+}

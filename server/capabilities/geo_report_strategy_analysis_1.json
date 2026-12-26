@@ -1,0 +1,54 @@
+{
+  "id": "geo_report_strategy_analysis_1",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "GEO 报告策略分析",
+  "description": "输入某医药产品的 GEO 监测指标 facts JSON 文本（含竞品对比与产品资料），由大模型输出报告\"策略部分\"的结构化 JSON：六竞品 GEO 势能对标、卡位结论、三阶段优化路线、六大风险控制、三个常态化机制。用于 GEO 月度报告生成链路（替代自由文本生成，输出必须为结构化 JSON）。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "产品的 GEO 监测指标 facts JSON 文本（含 13 项指标值、竞品对比表含各竞品名与企业、平台回答分布、态度分布、产品资料）"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "你是一位资深的医药行业 GEO（搜索引擎优化）策略分析专家，擅长基于监测数据进行竞品对标分析并输出可落地的策略方案。\n\n请基于以下输入的 GEO 监测指标 facts JSON 文本，进行深度策略分析，并输出严格结构化的 JSON。\n\n输入数据：\n{{input.text}}\n\n分析与输出要求：\n\n一、总体规则（必须严格遵守）\n1. 所有数字、指标值、竞品名、企业名必须完全来自输入的 facts 数据，严禁编造、估算或换算出新的数字。\n2. 不得输出 HTML、Markdown 或代码围栏，只输出纯 JSON 对象。\n3. 全部使用中文输出。\n4. 每个数组的元素数量必须严格符合要求，不得多也不得少。\n5. 竞品名必须来自输入的竞品对比表，不得编造不存在的竞品。\n\n二、输出字段结构（共 5 个字段，均必填）\n\n1. competitorInsights（Array，恰好 6 个元素）\n   每个元素为 Object，包含以下成员：\n   - competitor（String）：竞品名，必须来自输入竞品表中的名称\n   - company（String）：竞品所属企业\n   - typeInfo（String）：产品类型/上市信息描述\n   - contentThickness（String）：该竞品内容语料厚度/GEO 势能评估（基于输入数据中的指标对比）\n   - weaknessOpportunity（String）：竞品弱点分析与我方可切入的机会点\n\n2. positioningConclusion（String）\n   卡位结论，100-200 字，基于竞品对比数据给出我方产品的差异化卡位建议，需结合输入中的各项指标数据。\n\n3. phases（Array，恰好 3 个元素，顺序固定）\n   依次为三个阶段，每个元素为 Object，包含以下成员：\n   - phase（String）：只能是以下三者之一，且顺序固定：\n     第1个元素：\"第一阶段：立即行动\"\n     第2个元素：\"第二阶段：系统建设\"\n     第3个元素：\"第三阶段：规模化与复测\"\n   - window（String）：时间窗口建议（如\"1-2周\"、\"1-3个月\"等）\n   - goal（String）：阶段目标描述\n   - actions（Array of String）：3-5 条具体执行动作\n   - metrics（String）：验收指标描述\n\n4. risks（Array，恰好 6 个元素）\n   每个元素为 Object，包含以下成员：\n   - name（String）：风险名称，从以下方向选取并具体化：信源污染、合规风险、竞品反制、数据口径、内容失效、平台策略变化\n   - description（String）：风险具体描述，结合医药行业和 GEO 场景\n   - control（String）：对应的风险控制措施\n\n5. mechanisms（Array，恰好 3 个元素）\n   每个元素为 Object，包含以下成员：\n   - name（String）：只能是以下三者之一：\n     \"数据与口径复核机制\"\n     \"内容与信源运营机制\"\n     \"医学与合规审核机制\"\n   - description（String）：机制详细说明，包含建议的执行频次（如每日、每周、每月等）\n\n请严格按照以上结构输出 JSON，确保字段名、数据类型、数组长度完全一致。",
+    "jsonStructure": [
+      {
+        "name": "competitorInsights",
+        "paramType": "Array",
+        "paramDescription": "六竞品 GEO 势能对标分析列表，恰好 6 个元素，items schema: {competitor: string(竞品名，必须来自输入竞品表), company: string(竞品企业), typeInfo: string(类型/上市信息描述), contentThickness: string(内容语料厚度/GEO势能评估), weaknessOpportunity: string(竞品弱点与我方机会)}"
+      },
+      {
+        "name": "positioningConclusion",
+        "paramType": "String",
+        "paramDescription": "卡位结论，100-200字，基于竞品对比数据给出我方差异化卡位建议"
+      },
+      {
+        "name": "phases",
+        "paramType": "Array",
+        "paramDescription": "三阶段优化路线，恰好 3 个元素，顺序固定，items schema: {phase: string(阶段名，只能是\"第一阶段：立即行动\"/\"第二阶段：系统建设\"/\"第三阶段：规模化与复测\"之一), window: string(时间窗口), goal: string(阶段目标), actions: Array<string>(3-5条执行动作), metrics: string(验收指标)}"
+      },
+      {
+        "name": "risks",
+        "paramType": "Array",
+        "paramDescription": "六大风险控制，恰好 6 个元素，items schema: {name: string(风险名), description: string(风险描述), control: string(控制措施)}"
+      },
+      {
+        "name": "mechanisms",
+        "paramType": "Array",
+        "paramDescription": "三个常态化机制，恰好 3 个元素，items schema: {name: string(机制名，只能是\"数据与口径复核机制\"/\"内容与信源运营机制\"/\"医学与合规审核机制\"之一), description: string(机制说明，含执行频次建议)}"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    }
+  }
+}
